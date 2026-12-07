@@ -3,7 +3,10 @@ packages:
   - 'cms'
 allowBuilds:
   esbuild: true
-  onnxruntime-node: true
+  # 只在 generate:similarities / generate:summaries 里用到（@huggingface/transformers），
+  # 构建站点不需要。Cloudflare 构建镜像里它的 postinstall（下载原生二进制）会失败，
+  # 所以跳过；本地需要跑相似度脚本时再临时改回 true 并重新 pnpm install。
+  onnxruntime-node: false
   protobufjs: true
   re2: true
   sharp: true

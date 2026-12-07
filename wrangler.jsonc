@@ -1,0 +1,16 @@
+// Cloudflare Workers 静态资源部署配置。
+// Workers Builds 的部署命令是 `npx wrangler deploy`，没有这个文件会报「Missing entry-point」。
+// 构建命令 `pnpm run build` 会先生成 dist/，这里把 dist 作为静态资源目录整体上传。
+// 如果改用 Cloudflare Pages 部署，本文件会被忽略，无需删除。
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ciallo-blog",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
