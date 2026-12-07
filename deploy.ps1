@@ -48,17 +48,19 @@ if ($NoPush) {
 
 Write-Host ''
 Write-Host '== 推送到 GitHub ==' -ForegroundColor Cyan
-# git 把进度信息写到 stderr，PowerShell 会当成错误记录；这里只降级为普通输出，避免脚本被中断
+# git 把进度信息写到 stderr，PowerShell 会把它当成错误；这里统一重定向到临时文件，只按退出码判断成败
 $ErrorActionPreference = 'Continue'
+$logFile = Join-Path $env:TEMP 'deploy-push.log'
 for ($i = 1; $i -le 6; $i++) {
-  $out = (& $git push origin main 2>&1 | Out-String)
+  & $git push origin main *> $logFile
   $code = $LASTEXITCODE
+  $out = Get-Content -Raw $logFile -ErrorAction SilentlyContinue
   if ($code -eq 0 -or $out -match 'main -> main' -or $out -match 'Everything up-to-date') {
     Write-Host '推送成功。Cloudflare 会自动重新构建部署（约 2~4 分钟）。' -ForegroundColor Green
     exit 0
   }
   Write-Host "第 $i 次推送失败，5 秒后重试…" -ForegroundColor Yellow
-  Write-Host ($out.Trim()) -ForegroundColor DarkGray
+  Write-Host ($out -replace '\s+', ' ').Trim() -ForegroundColor DarkGray
   Start-Sleep -Seconds 5
 }
 
