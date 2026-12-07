@@ -3,6 +3,10 @@ packages:
   - 'cms'
 allowBuilds:
   esbuild: true
+  # piscina 的可选性能插件（`os: ['!win32']`，只有 Linux 构建时才安装）。
+  # 它是可选依赖、piscina 里用 try/catch 引入，跳过原生构建不影响 astro build，
+  # 但必须显式写成 false：pnpm 12 的 strictDepBuilds 默认 true，未声明的会直接报 ERR_PNPM_IGNORED_BUILDS。
+  nice-napi: false
   # 只在 generate:similarities / generate:summaries 里用到（@huggingface/transformers），
   # 构建站点不需要。Cloudflare 构建镜像里它的 postinstall（下载原生二进制）会失败，
   # 所以跳过；本地需要跑相似度脚本时再临时改回 true 并重新 pnpm install。
