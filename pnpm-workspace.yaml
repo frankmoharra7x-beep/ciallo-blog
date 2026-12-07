@@ -12,5 +12,11 @@ allowBuilds:
   # 所以跳过；本地需要跑相似度脚本时再临时改回 true 并重新 pnpm install。
   onnxruntime-node: false
   protobufjs: true
-  re2: true
+  # re2 是 metascraper → url-regex-safe 的**可选**原生依赖（拿不到就退回普通 RegExp），
+  # 只在生成 OG 链接预览数据时用到。它要下载 GitHub 上的预编译产物，下载失败会退回
+  # node-gyp 本地编译，而本机没有 C++ 构建链 → pnpm install 直接失败。
+  re2: false
   sharp: true
+# pnpm 12 默认在 `pnpm run` 前自动跑一次 install（install）；node_modules 与 lockfile/
+# 配置不一致时会把 dev 拖进一次可能失败的依赖安装。这里改成只警告，不阻塞日常命令。
+verifyDepsBeforeRun: warn
