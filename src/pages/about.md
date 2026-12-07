@@ -6,22 +6,27 @@ date: 2025-01-03 01:01:33
 description: "关于我？"
 ---
 
-## 你好，这里是余弦
+# 你好，这里是星野酱太可爱了
 
-[![github badge](https://img.shields.io/badge/dynamic/json?color=blue&label=Github&query=%24.data.totalSubs&url=https%3A%2F%2Fapi.spencerwoo.com%2Fsubstats%2F%3Fsource%3Dgithub%26queryKey%3Dyusixian)](https://github.com/yusixian)
+https://x.com/shindeiru_ai
 
-cosine = 余弦 = cos
+# ciallo
 
-愿热情永存，愿热爱不灭，愿生活无憾
+![宅男小床](/img/mybed.jpg)
+![虾头座位](/img/mysit.jpg)
 
-> 我们 都只是无名之辈 \
-> 做你自己最喜欢的事 \
-> 像花一样 肆意绽放 \
-> 不去管 有没有人欣赏
 
-### 找到我
+# 我的设备
 
-个人 Telegram 前端频道：日常碎碎念，偶尔掉落优质前端博文推荐、学习资源等
+>sony xz1c <br>
+>魅族20（因为当时是最便宜的8gen2才买的）误打误撞用上这么好的<br>
+>华硕天选6pro5070+AMD8940Hx<br>
+>天使吉米kasier<br>
+>ds5手柄<br>
+
+# 原作者
+
+余弦 Telegram 前端频道：日常碎碎念，偶尔掉落优质前端博文推荐、学习资源等
 
 https://t.me/cosine_front_end
 
