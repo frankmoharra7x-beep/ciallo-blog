@@ -48,9 +48,12 @@ if ($NoPush) {
 
 Write-Host ''
 Write-Host '== 推送到 GitHub ==' -ForegroundColor Cyan
+# git 把进度信息写到 stderr，PowerShell 会当成错误记录；这里只降级为普通输出，避免脚本被中断
+$ErrorActionPreference = 'Continue'
 for ($i = 1; $i -le 6; $i++) {
-  $out = & $git push origin main 2>&1 | Out-String
-  if ($out -match 'main -> main' -or $out -match 'Everything up-to-date') {
+  $out = (& $git push origin main 2>&1 | Out-String)
+  $code = $LASTEXITCODE
+  if ($code -eq 0 -or $out -match 'main -> main' -or $out -match 'Everything up-to-date') {
     Write-Host '推送成功。Cloudflare 会自动重新构建部署（约 2~4 分钟）。' -ForegroundColor Green
     exit 0
   }
