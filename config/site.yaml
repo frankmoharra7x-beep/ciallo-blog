@@ -280,14 +280,14 @@ friends:
       url: https://blog.cosine.ren
       owner: cos
       desc: FE / ACG / 手工 / 深色模式强迫症 / INFP / 兴趣广泛养两只猫的老宅女 / remote
-      image: /img/cover/18.webp
+      image: /img/114.webp
       color: '#ed788b'
       group: familiar
     - site: 猪猪朋友爱丽丝
       url: https://x.com/yanldll071124
       owner: Aliceom
       desc: 一个zako
-      image: https://api.dicebear.com/7.x/avataaars/svg?seed=Alice
+      image: /img/cover/18.webp
       color: '#BEDCFF'
       group: familiar
     - site: 示例博客 B
