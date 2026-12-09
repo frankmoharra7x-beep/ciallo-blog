@@ -19,6 +19,7 @@ interface Props extends PageMetaProps {
 }
 
 import { ClientRouter } from 'astro:transitions';
+import CloudflareWebAnalytics from '@components/analytics/CloudflareWebAnalytics.astro';
 import UmamiAnalytics from '@components/analytics/UmamiAnalytics.astro';
 import { pageTransition } from '@constants/anim/page-transition';
 import { seoConfig } from '@constants/site-config';
@@ -54,6 +55,7 @@ const isPostPage = stripLocaleFromPath(Astro.url.pathname).startsWith('/post/');
 
     <ClientRouter />
     <UmamiAnalytics />
+    <CloudflareWebAnalytics />
     <LoadingIndicator color="#e9536a" />
     <Tooltips interactive={false} />
 

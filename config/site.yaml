@@ -809,8 +809,13 @@ comment:
 #   footer_site_stats: 在页脚 Site Stats 中显示全站访问量
 # -----------------------------------------------------------------------------
 analytics:
-  umami:
+  # Cloudflare Web Analytics：免 cookie 的访问统计
+  # token 在 Cloudflare 面板 → Analytics & Logs → Web Analytics 里添加站点后获取
+  cloudflare:
     enabled: true
+    token: 35822eafb474425192f099b26a8651e9
+  umami:
+    enabled: false
     id: your-umami-id
     endpoint: https://stats.example.com
     # statistics_display:

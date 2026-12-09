@@ -1,0 +1,16 @@
+---
+import { analyticsConfig } from '@constants/site-config';
+
+const config = analyticsConfig.cloudflare;
+const enabled = config?.enabled === true && Boolean(config.token);
+const beacon = JSON.stringify({ token: config?.token });
+---
+
+{enabled && (
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={beacon}
+  />
+)}

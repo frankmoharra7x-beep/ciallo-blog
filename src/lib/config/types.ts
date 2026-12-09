@@ -545,8 +545,16 @@ export interface UmamiConfig {
   };
 }
 
+/** Cloudflare Web Analytics：无 cookie 的访问统计，token 在 Cloudflare 面板 → Web Analytics 获取 */
+export interface CloudflareWebAnalyticsConfig {
+  enabled: boolean;
+  /** 站点 token（可安全暴露到客户端） */
+  token: string;
+}
+
 export interface AnalyticsConfig {
   umami?: UmamiConfig;
+  cloudflare?: CloudflareWebAnalyticsConfig;
 }
 
 // =============================================================================
