@@ -19,6 +19,8 @@ interface Env {
 const GRAPHQL_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 const CACHE_TTL_SECONDS = 600;
 const MAX_DAYS = 30;
+// Cloudflare 的 RUM 数据集单次查询时间跨度上限是 13 周 2 天，这里按 90 天取「累计」
+const MAX_RANGE_DAYS = 90;
 
 interface DayPoint {
   date: string;
@@ -41,12 +43,12 @@ const VISIT_STATS_QUERY = `
         ) {
           count
         }
-        uniques: rumUniqsAdaptiveGroups(
+        visitsTotal: rumPageloadEventsAdaptiveGroups(
           limit: 1
           filter: { siteTag: $siteTag, datetime_geq: $since, datetime_leq: $until }
         ) {
           sum {
-            uniques
+            visits
           }
         }
         byDay: rumPageloadEventsAdaptiveGroups(
@@ -102,7 +104,7 @@ interface GraphqlPayload {
     viewer?: {
       accounts?: Array<{
         allTime?: Array<{ count: number }>;
-        uniques?: Array<{ sum?: { uniques?: number } }>;
+        visitsTotal?: Array<{ sum?: { visits?: number } }>;
         byDay?: Array<{ count: number; dimensions?: { date?: string } }>;
       }>;
     };
@@ -125,7 +127,7 @@ async function fetchVisitStats(env: Env, days: number): Promise<VisitStats> {
       variables: {
         accountTag: env.CF_ACCOUNT_ID,
         siteTag: env.CF_SITE_TAG,
-        since: '2020-01-01T00:00:00Z',
+        since: toIso(new Date(now.getTime() - MAX_RANGE_DAYS * 86_400_000)),
         until: toIso(now),
         dayWindow: toIso(dayWindow),
       },
@@ -148,7 +150,7 @@ async function fetchVisitStats(env: Env, days: number): Promise<VisitStats> {
   return {
     total: {
       pv: account.allTime?.[0]?.count ?? 0,
-      uv: account.uniques?.[0]?.sum?.uniques ?? 0,
+      uv: account.visitsTotal?.[0]?.sum?.visits ?? 0,
     },
     days: fillDays(rows, days),
     updatedAt: toIso(now),
