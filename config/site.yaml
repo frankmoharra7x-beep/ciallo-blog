@@ -18,8 +18,8 @@ site:
   description: 7.62穿过胸膛,迎接另一个世界的新娘 # 网站描述
   avatar: /img/avatar.webp # 网站头像
   showLogo: true # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
-  author: yuan # 作者名称 - 请修改为你的名字
-  url: https://koharu.cosine.ren # 站点 URL 用于 RSS 和 SEO
+  author: 星野酱太可爱了 # 作者名称 - 请修改为你的名字
+  url: https://ciallo-blog.frankmoharra7x.workers.dev # 站点 URL 用于 RSS 和 SEO
   defaultOgImage: /img/avatar.webp # 默认 Open Graph 图片
   startYear: 2026 # 建站年份
   timezone: Asia/Shanghai # 时区配置 (IANA 格式)，用于日期显示和处理
