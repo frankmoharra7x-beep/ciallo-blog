@@ -45,7 +45,7 @@ export const uiStrings = {
   'stats.title': '방문 통계',
   'stats.source': 'Cloudflare Web Analytics 제공',
   'stats.views': '총 방문수',
-  'stats.visitors': '방문자 수',
+  'stats.visitors': '방문 횟수',
   'stats.today': '오늘 방문',
   'stats.trend': '최근 {days}일',
   'stats.updated': '{time} 업데이트',

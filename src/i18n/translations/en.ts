@@ -43,7 +43,7 @@ export const uiStrings: UIStrings = {
   'stats.title': 'Visit stats',
   'stats.source': 'From Cloudflare Web Analytics',
   'stats.views': 'Page views',
-  'stats.visitors': 'Visitors',
+  'stats.visitors': 'Visits',
   'stats.today': 'Today',
   'stats.trend': 'Last {days} days',
   'stats.updated': 'Updated {time}',

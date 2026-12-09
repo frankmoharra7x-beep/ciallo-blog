@@ -41,9 +41,9 @@ export const uiStrings = {
   // ── Visit stats ─────────────────────────────────────────────
   'stats.title': '访问数据',
   'stats.source': '来自 Cloudflare Web Analytics',
-  'stats.views': '总访问量',
-  'stats.visitors': '访客数',
-  'stats.today': '今日访问',
+  'stats.views': '总浏览量',
+  'stats.visitors': '总访问次数',
+  'stats.today': '今日浏览',
   'stats.trend': '近 {days} 天',
   'stats.updated': '更新于 {time}',
   'stats.loading': '正在读取访问数据…',

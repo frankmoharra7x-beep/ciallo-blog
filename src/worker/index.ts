@@ -18,9 +18,10 @@ interface Env {
 
 const GRAPHQL_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 const CACHE_TTL_SECONDS = 600;
-const MAX_DAYS = 30;
-// Cloudflare 的 RUM 数据集单次查询时间跨度上限是 13 周 2 天，这里按 90 天取「累计」
-const MAX_RANGE_DAYS = 90;
+// Web Analytics 的 RUM 数据集在 GraphQL 里只暴露最近 7 天：把 date_geq 往前推超过约 7 天，
+// 查询不报错但会静默返回空数组（实测 8 天就有数据、10 天开始恒为空），所以窗口固定 7 天。
+const WINDOW_DAYS = 7;
+const MAX_DAYS = WINDOW_DAYS;
 
 interface DayPoint {
   date: string;
@@ -33,30 +34,22 @@ interface VisitStats {
   updatedAt: string;
 }
 
+// 注意：rumPageloadEventsAdaptiveGroups 的 adaptive 分组只认 date_geq/date_leq（Date 标量），
+// 用 datetime_geq 不会报错但永远返回空数组；另外不带 dimensions 的聚合也返回空数组，
+// 所以这里统一按 date 分组，总量在 Worker 里把每天的 count 累加（实测踩过这两个坑）。
 const VISIT_STATS_QUERY = `
-  query VisitStats($accountTag: String!, $siteTag: String!, $since: Time!, $until: Time!, $dayWindow: Time!) {
+  query VisitStats($accountTag: String!, $siteTag: String!, $since: Date!, $until: Date!) {
     viewer {
       accounts(filter: { accountTag: $accountTag }) {
-        allTime: rumPageloadEventsAdaptiveGroups(
-          limit: 1
-          filter: { siteTag: $siteTag, datetime_geq: $since, datetime_leq: $until }
+        byDay: rumPageloadEventsAdaptiveGroups(
+          limit: 400
+          orderBy: [date_ASC]
+          filter: { siteTag: $siteTag, date_geq: $since, date_leq: $until }
         ) {
           count
-        }
-        visitsTotal: rumPageloadEventsAdaptiveGroups(
-          limit: 1
-          filter: { siteTag: $siteTag, datetime_geq: $since, datetime_leq: $until }
-        ) {
           sum {
             visits
           }
-        }
-        byDay: rumPageloadEventsAdaptiveGroups(
-          limit: 40
-          orderBy: [date_ASC]
-          filter: { siteTag: $siteTag, datetime_geq: $dayWindow, datetime_leq: $until }
-        ) {
-          count
           dimensions {
             date
           }
@@ -81,6 +74,11 @@ function toIso(date: Date): string {
   return date.toISOString().replace(/\.\d{3}Z$/, 'Z');
 }
 
+/** GraphQL 的 Date 标量只接受 YYYY-MM-DD（UTC 日期） */
+function toDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
 function startOfUtcDay(date: Date): Date {
   return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
 }
@@ -103,9 +101,7 @@ interface GraphqlPayload {
   data?: {
     viewer?: {
       accounts?: Array<{
-        allTime?: Array<{ count: number }>;
-        visitsTotal?: Array<{ sum?: { visits?: number } }>;
-        byDay?: Array<{ count: number; dimensions?: { date?: string } }>;
+        byDay?: Array<{ count: number; sum?: { visits?: number }; dimensions?: { date?: string } }>;
       }>;
     };
   };
@@ -114,7 +110,6 @@ interface GraphqlPayload {
 
 async function fetchVisitStats(env: Env, days: number): Promise<VisitStats> {
   const now = new Date();
-  const dayWindow = startOfUtcDay(new Date(now.getTime() - (days - 1) * 86_400_000));
 
   const response = await fetch(GRAPHQL_ENDPOINT, {
     method: 'POST',
@@ -127,9 +122,8 @@ async function fetchVisitStats(env: Env, days: number): Promise<VisitStats> {
       variables: {
         accountTag: env.CF_ACCOUNT_ID,
         siteTag: env.CF_SITE_TAG,
-        since: toIso(new Date(now.getTime() - MAX_RANGE_DAYS * 86_400_000)),
-        until: toIso(now),
-        dayWindow: toIso(dayWindow),
+        since: toDate(new Date(now.getTime() - (WINDOW_DAYS - 1) * 86_400_000)),
+        until: toDate(now),
       },
     }),
   });
@@ -147,10 +141,14 @@ async function fetchVisitStats(env: Env, days: number): Promise<VisitStats> {
     pv: row.count ?? 0,
   }));
 
+  // 总量：把窗口内每天的浏览量/访问量累加（GraphQL 不带 dimensions 的聚合会返回空数组）
+  const totalPv = (account.byDay ?? []).reduce((sum, row) => sum + (row.count ?? 0), 0);
+  const totalVisits = (account.byDay ?? []).reduce((sum, row) => sum + (row.sum?.visits ?? 0), 0);
+
   return {
     total: {
-      pv: account.allTime?.[0]?.count ?? 0,
-      uv: account.visitsTotal?.[0]?.sum?.visits ?? 0,
+      pv: totalPv,
+      uv: totalVisits,
     },
     days: fillDays(rows, days),
     updatedAt: toIso(now),

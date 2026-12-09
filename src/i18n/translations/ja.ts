@@ -47,7 +47,7 @@ export const uiStrings: UIStrings = {
   'stats.title': 'アクセス数',
   'stats.source': 'Cloudflare Web Analytics より',
   'stats.views': '総アクセス数',
-  'stats.visitors': '訪問者数',
+  'stats.visitors': '訪問回数',
   'stats.today': '今日のアクセス',
   'stats.trend': '直近 {days} 日',
   'stats.updated': '{time} 更新',
