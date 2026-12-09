@@ -1,6 +1,14 @@
 ---
 import { getLocaleStaticPaths } from '../_shared/utils';
-import GuidePage from '../guide.md';
+import GuidePage from '../guide.astro';
+
 export const getStaticPaths = getLocaleStaticPaths;
+
+interface Props {
+  locale: string;
+}
+
+const { locale } = Astro.props;
 ---
-<GuidePage />
+
+<GuidePage locale={locale} />

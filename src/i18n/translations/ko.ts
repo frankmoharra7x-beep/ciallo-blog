@@ -41,6 +41,17 @@ export const uiStrings = {
   'nav.bangumi': '감상 기록',
   'nav.guide': '공략 계획',
 
+  // ── Visit stats ─────────────────────────────────────────────
+  'stats.title': '방문 통계',
+  'stats.source': 'Cloudflare Web Analytics 제공',
+  'stats.views': '총 방문수',
+  'stats.visitors': '방문자 수',
+  'stats.today': '오늘 방문',
+  'stats.trend': '최근 {days}일',
+  'stats.updated': '{time} 업데이트',
+  'stats.loading': '방문 데이터를 불러오는 중…',
+  'stats.unavailable': '방문 통계를 아직 사용할 수 없습니다. 배포 후 잠시 뒤에 다시 확인해 주세요.',
+
   // ── Common ──────────────────────────────────────────────────
   'common.search': '검색',
   'common.close': '닫기',

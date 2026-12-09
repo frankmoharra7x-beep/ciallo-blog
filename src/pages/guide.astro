@@ -1,0 +1,15 @@
+---
+import VisitStats from '@components/stats/VisitStats';
+import { defaultLocale } from '@/i18n';
+import PageLayout from '../layouts/PageLayout.astro';
+
+interface Props {
+  locale?: string;
+}
+
+const { locale = defaultLocale } = Astro.props;
+---
+
+<PageLayout frontmatter={{ title: '攻略计划', coverTitle: '攻略计划', description: '攻略计划' }}>
+  <VisitStats locale={locale} client:visible />
+</PageLayout>

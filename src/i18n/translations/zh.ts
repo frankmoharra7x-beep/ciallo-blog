@@ -38,6 +38,17 @@ export const uiStrings = {
   'nav.bangumi': '追番',
   'nav.guide': '攻略计划',
 
+  // ── Visit stats ─────────────────────────────────────────────
+  'stats.title': '访问数据',
+  'stats.source': '来自 Cloudflare Web Analytics',
+  'stats.views': '总访问量',
+  'stats.visitors': '访客数',
+  'stats.today': '今日访问',
+  'stats.trend': '近 {days} 天',
+  'stats.updated': '更新于 {time}',
+  'stats.loading': '正在读取访问数据…',
+  'stats.unavailable': '访问数据暂未接入，部署后稍等片刻再来看看。',
+
   // ── Common ──────────────────────────────────────────────────
   'common.search': '搜索',
   'common.close': '关闭',

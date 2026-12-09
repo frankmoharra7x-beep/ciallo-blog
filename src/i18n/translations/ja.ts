@@ -43,6 +43,17 @@ export const uiStrings: UIStrings = {
   'nav.bangumi': 'オタ活の記録',
   'nav.guide': '攻略計画',
 
+  // ── Visit stats ─────────────────────────────────────────────
+  'stats.title': 'アクセス数',
+  'stats.source': 'Cloudflare Web Analytics より',
+  'stats.views': '総アクセス数',
+  'stats.visitors': '訪問者数',
+  'stats.today': '今日のアクセス',
+  'stats.trend': '直近 {days} 日',
+  'stats.updated': '{time} 更新',
+  'stats.loading': 'アクセス数を読み込み中…',
+  'stats.unavailable': 'アクセス数はまだ利用できません。デプロイ後しばらくしてからご覧ください。',
+
   // ── 一般 ──────────────────────────────────────────────────
   'common.search': '検索',
   'common.close': '閉じる',

@@ -39,6 +39,17 @@ export const uiStrings: UIStrings = {
   'nav.bangumi': 'Bangumi',
   'nav.guide': 'Guides',
 
+  // ── Visit stats ─────────────────────────────────────────────
+  'stats.title': 'Visit stats',
+  'stats.source': 'From Cloudflare Web Analytics',
+  'stats.views': 'Page views',
+  'stats.visitors': 'Visitors',
+  'stats.today': 'Today',
+  'stats.trend': 'Last {days} days',
+  'stats.updated': 'Updated {time}',
+  'stats.loading': 'Loading visit data…',
+  'stats.unavailable': 'Visit stats are not available yet. Check back shortly after the next deploy.',
+
   // ── Common ──────────────────────────────────────────────────
   'common.search': 'Search',
   'common.close': 'Close',
