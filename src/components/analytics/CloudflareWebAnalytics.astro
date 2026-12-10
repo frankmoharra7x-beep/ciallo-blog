@@ -7,9 +7,11 @@ const beacon = JSON.stringify({ token: config?.token });
 ---
 
 {enabled && (
+  // 必须是经典脚本：Cloudflare 的 beacon 通过 document.currentScript 读取 data-cf-beacon 里的 token，
+  // 用 type="module" 加载时 currentScript 为 null，beacon 会静默不上报（实测踩过）。
   <script
     is:inline
-    type="module"
+    defer
     src="https://static.cloudflareinsights.com/beacon.min.js"
     data-cf-beacon={beacon}
   />
