@@ -1,0 +1,60 @@
+---
+/**
+ * 自建浏览量上报。
+ *
+ * 站点启用了 ClientRouter（View Transitions），站内跳转是 SPA 导航、不会请求服务器，
+ * 所以浏览量在浏览器里上报：每次 `astro:page-load`（首次进入 + 每次站内跳转）POST /api/hit，
+ * Worker 收到后写一条 Analytics Engine 数据点。
+ *
+ * 用 localStorage 里的随机 id 做访客标识（不用 cookie，跨站不泄露），用于统计独立访客；
+ * 上报失败静默忽略，绝不影响页面。
+ */
+---
+
+<script is:inline>
+  (() => {
+    if (window.__cialloHitBound) return;
+    window.__cialloHitBound = true;
+
+    const VISITOR_KEY = 'ciallo:visitor-id';
+
+    function visitorId() {
+      try {
+        let id = localStorage.getItem(VISITOR_KEY);
+        if (!id) {
+          id =
+            (crypto.randomUUID && crypto.randomUUID()) ||
+            Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(VISITOR_KEY, id);
+        }
+        return id;
+      } catch {
+        return '';
+      }
+    }
+
+    function send() {
+      // 预渲染/speculation 阶段不算一次浏览
+      if (document.prerendering) return;
+
+      const body = JSON.stringify({ p: location.pathname + location.search, v: visitorId() });
+      const url = '/api/hit';
+
+      try {
+        const blob = new Blob([body], { type: 'application/json' });
+        if (navigator.sendBeacon && navigator.sendBeacon(url, blob)) return;
+      } catch {
+        /* sendBeacon 不可用时走 fetch */
+      }
+
+      fetch(url, {
+        method: 'POST',
+        body,
+        keepalive: true,
+        headers: { 'content-type': 'application/json' },
+      }).catch(() => {});
+    }
+
+    document.addEventListener('astro:page-load', send);
+  })();
+</script>

@@ -41,14 +41,21 @@ export const uiStrings: UIStrings = {
 
   // ── Visit stats ─────────────────────────────────────────────
   'stats.title': 'Visit stats',
-  'stats.source': 'From Cloudflare Web Analytics',
+  'stats.source': 'From this site’s own counter',
   'stats.views': 'Page views',
-  'stats.visitors': 'Visits',
+  'stats.visitors': 'Unique visitors',
   'stats.today': 'Today',
   'stats.trend': 'Last {days} days',
   'stats.updated': 'Updated {time}',
   'stats.loading': 'Loading visit data…',
   'stats.unavailable': 'Visit stats are not available yet. Check back shortly after the next deploy.',
+  'stats.account.title': 'Account analytics',
+  'stats.account.source': 'From Cloudflare account-level analytics',
+  'stats.account.total': 'Total requests',
+  'stats.account.today': 'Requests today',
+  'stats.account.trend': 'Requests in the last {days} days',
+  'stats.account.hint':
+    'This counts requests at the Cloudflare account level — crawlers, builds and API calls included — so it is usually larger than real visitors.',
 
   // ── Common ──────────────────────────────────────────────────
   'common.search': 'Search',

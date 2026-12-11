@@ -45,14 +45,21 @@ export const uiStrings: UIStrings = {
 
   // ── Visit stats ─────────────────────────────────────────────
   'stats.title': 'アクセス数',
-  'stats.source': 'Cloudflare Web Analytics より',
+  'stats.source': '当サイト独自のカウンターより',
   'stats.views': '総アクセス数',
-  'stats.visitors': '訪問回数',
+  'stats.visitors': 'ユニーク訪問者',
   'stats.today': '今日のアクセス',
   'stats.trend': '直近 {days} 日',
   'stats.updated': '{time} 更新',
   'stats.loading': 'アクセス数を読み込み中…',
   'stats.unavailable': 'アクセス数はまだ利用できません。デプロイ後しばらくしてからご覧ください。',
+  'stats.account.title': 'アカウント分析',
+  'stats.account.source': 'Cloudflare アカウント単位の統計より',
+  'stats.account.total': '総リクエスト数',
+  'stats.account.today': '今日のリクエスト',
+  'stats.account.trend': '直近 {days} 日のリクエスト',
+  'stats.account.hint':
+    'Cloudflare アカウント単位のリクエスト数で、クローラー・ビルド・API 呼び出しを含むため、実際の訪問者数より多くなるのが普通です。',
 
   // ── 一般 ──────────────────────────────────────────────────
   'common.search': '検索',

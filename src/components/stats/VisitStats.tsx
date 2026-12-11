@@ -32,8 +32,10 @@ function StatCard({ label, value, hint }: { label: string; value: string; hint?:
 }
 
 /**
- * 「访问数据」面板：读取 Worker 接口 `/api/visit-stats`（Cloudflare Web Analytics 数据），
- * 展示总访问量、访客数、今日访问与近 7 天趋势。
+ * 「访问数据」面板：读取 Worker 接口 `/api/visit-stats`（本站自建的 Workers Analytics Engine 计数），
+ * 展示总浏览量、独立访客、今日浏览与近 7 天趋势。
+ *
+ * 计数流程：浏览器每次页面加载 POST `/api/hit` → Worker 写一条数据点 → 这里读出聚合结果。
  */
 export default function VisitStats({ locale }: Props) {
   const { t } = useTranslation(locale);

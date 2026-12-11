@@ -43,14 +43,21 @@ export const uiStrings = {
 
   // ── Visit stats ─────────────────────────────────────────────
   'stats.title': '방문 통계',
-  'stats.source': 'Cloudflare Web Analytics 제공',
+  'stats.source': '이 사이트 자체 카운터 기준',
   'stats.views': '총 방문수',
-  'stats.visitors': '방문 횟수',
+  'stats.visitors': '순 방문자',
   'stats.today': '오늘 방문',
   'stats.trend': '최근 {days}일',
   'stats.updated': '{time} 업데이트',
   'stats.loading': '방문 데이터를 불러오는 중…',
   'stats.unavailable': '방문 통계를 아직 사용할 수 없습니다. 배포 후 잠시 뒤에 다시 확인해 주세요.',
+  'stats.account.title': '계정 분석',
+  'stats.account.source': 'Cloudflare 계정 단위 통계 기준',
+  'stats.account.total': '총 요청 수',
+  'stats.account.today': '오늘 요청',
+  'stats.account.trend': '최근 {days}일 요청',
+  'stats.account.hint':
+    'Cloudflare 계정 단위의 요청 수로, 크롤러·빌드·API 호출이 포함되어 실제 방문자 수보다 큰 것이 보통입니다.',
 
   // ── Common ──────────────────────────────────────────────────
   'common.search': '검색',

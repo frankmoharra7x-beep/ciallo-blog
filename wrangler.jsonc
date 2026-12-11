@@ -14,11 +14,16 @@
     "not_found_handling": "404-page"
   },
   "vars": {
-    "CF_ACCOUNT_ID": "6d3cd439f813f08e1b9c8b8000b78b27",
-    // 这个值是 Web Analytics 站点 ciallo-blog.frankmoharra7x.workers.dev 的 site tag
-    // （控制台地址栏 /web-analytics/edit/<site_tag> 的后半段，也是 beacon 里的 token）
-    "CF_SITE_TAG": "8984bc33d5c24c6aacbced17c385d3f5"
+    "CF_ACCOUNT_ID": "6d3cd439f813f08e1b9c8b8000b78b27"
   },
+  // 自建访问计数：浏览器每次页面加载 POST /api/hit，Worker 写一条数据点到这个数据集。
+  // 绑定名 VISITS 必须与 src/worker/index.ts 里的 Env 一致；数据集首次写入时自动创建。
+  "analytics_engine_datasets": [
+    {
+      "binding": "VISITS",
+      "dataset": "ciallo_blog_visits"
+    }
+  ],
   // CF_API_TOKEN 是密钥，只在控制台里配置（不进仓库）。keep_vars 保证每次 git 部署
   // 时 wrangler 不会把控制台里设置的密钥/变量删掉。
   "keep_vars": true,

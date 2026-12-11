@@ -40,14 +40,20 @@ export const uiStrings = {
 
   // ── Visit stats ─────────────────────────────────────────────
   'stats.title': '访问数据',
-  'stats.source': '来自 Cloudflare Web Analytics',
+  'stats.source': '来自本站自建统计',
   'stats.views': '总浏览量',
-  'stats.visitors': '总访问次数',
+  'stats.visitors': '独立访客',
   'stats.today': '今日浏览',
   'stats.trend': '近 {days} 天',
   'stats.updated': '更新于 {time}',
   'stats.loading': '正在读取访问数据…',
   'stats.unavailable': '访问数据暂未接入，部署后稍等片刻再来看看。',
+  'stats.account.title': '账户分析',
+  'stats.account.source': '来自 Cloudflare 账户级统计',
+  'stats.account.total': '总请求数',
+  'stats.account.today': '今日请求',
+  'stats.account.trend': '近 {days} 天请求',
+  'stats.account.hint': '统计的是 Cloudflare 账户层面的请求量，包含爬虫、构建与 API 调用，通常大于实际访客数。',
 
   // ── Common ──────────────────────────────────────────────────
   'common.search': '搜索',
